@@ -24,7 +24,7 @@ def handle_connect():
 @socketio.on('add_todo')
 def handle_add_todo(data):
     text = (data or {}).get('text', '').strip()
-    if not text:
+    if not text or text in todolist:
         return
     todolist.append(text)
     broadcast_todos()

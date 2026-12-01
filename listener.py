@@ -6,6 +6,8 @@ sio = socketio.Client()
 todoList = []
 
 def addToDo(text: str):
+    if text in todoList:
+        return
     sio.emit('add_todo', {'text': text})
 
 def getList():
@@ -14,13 +16,12 @@ def getList():
 def removeTodo(text: str):
     sio.emit('remove_todo',{'text':text})
 def findAndRemoveToDO(text: str):
-    sio.emmit('findAndRemove_todo',{'text': text})
+    sio.emit('findAndRemove_todo',{'text': text})
 def runProgram():
     sio.connect('http://localhost:5000')
     with sr.Microphone() as source:
         print("Adjusting for noise...")
         recognizer.adjust_for_ambient_noise(source, duration=1)
-
     text = ""
     while "stop" not in text.lower():
         with sr.Microphone() as source:
