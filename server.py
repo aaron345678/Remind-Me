@@ -29,6 +29,16 @@ def handle_add_todo(data):
     todolist.append(text)
     broadcast_todos()
 
+@socketio.on("findAndRemove_todo")
+def findAndRemove_todo(data):
+    text = (data or {}).get('text','').strip()
+    if not text or text not in todolist:
+        return
+    for i in range(len(todolist)):
+        if(text in todolist[i]):
+            todolist.pop(i)
+            break
+    broadcast_todos()
 
 @socketio.on('edit_todo')
 def handle_edit_todo(data):

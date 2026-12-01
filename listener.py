@@ -3,15 +3,20 @@ import socketio
 
 recognizer = sr.Recognizer()
 sio = socketio.Client()
-
+todoList = []
 
 def addToDo(text: str):
     sio.emit('add_todo', {'text': text})
 
+def getList():
+    todoList = sio.emit('getCurrentList')
 
+def removeTodo(text: str):
+    sio.emit('remove_todo',{'text':text})
+def findAndRemoveToDO(text: str):
+    sio.emmit('findAndRemove_todo',{'text': text})
 def runProgram():
     sio.connect('http://localhost:5000')
-
     with sr.Microphone() as source:
         print("Adjusting for noise...")
         recognizer.adjust_for_ambient_noise(source, duration=1)
@@ -28,6 +33,10 @@ def runProgram():
                 task = text.lower().split("add to do", 1)[1].strip()
                 if task:
                     addToDo(task)
+            elif "remove to do" in text.lower():
+                task = text.lower().split("remove to do", 1)[1].strip()
+                if task:
+                    findAndRemoveToDO(task)
         except sr.UnknownValueError:
             print("Audio not understood")
         except sr.RequestError as e:
